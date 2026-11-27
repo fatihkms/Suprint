@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <title>3D Ürünler ve Arduino Destekli Tasarımlar</title>
 <style>
   :root {
@@ -340,6 +342,71 @@
   #bgpanel button:hover, #bgpanel label:hover, #bgpanel .on { border-color: var(--accent); background: var(--ph); }
   #bgpanel input { display: none; }
   @media (prefers-reduced-motion: reduce) { body[data-bg="rainbow"]::before { animation: none; } }
+
+  /* ===== Hizalama + performans ===== */
+  @media (min-width: 861px) { .col .col-head { min-height: 166px; } }
+  .card .body { min-height: 5.4rem; }
+
+  :root { will-change: auto; }
+  @media (prefers-color-scheme: dark) {
+    :root { --g1:#4a2740; --g2:#4a4020; --g3:#1f4a42; --g4:#1f3a5a; --g5:#3a2a5a; }
+    body[data-bg="rainbow"]::before { filter: none; }
+  }
+  /* Kasmayı önlemek için: arka plan artık sadece transform ile (GPU) kayıyor */
+  body[data-bg="rainbow"]::before {
+    right: auto; width: 300%;
+    background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g1));
+    background-size: auto;
+    animation: bgslide 24s ease-in-out infinite alternate;
+    will-change: transform;
+    transform: translate3d(0,0,0);
+  }
+  @keyframes bgslide { to { transform: translate3d(-66.667%,0,0); } }
+  body.lock::before { animation-play-state: paused; }
+  .photo img { content-visibility: auto; }
+  .finger, .tagline span { will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { body[data-bg="rainbow"]::before { animation: none; } }
+
+  /* Slogan ile alt yazı arasındaki çizgi kaldırıldı */
+  .brand { border-bottom: 0; padding-bottom: 0; margin-bottom: 28px; }
+
+  /* Site adı büyütüldü */
+  .site-name { font-size: clamp(3.2rem, 10vw, 6.4rem); letter-spacing: .01em; }
+  .tagline { font-size: 1.2rem; }
+
+  /* SUPRINT: gökkuşağı yazı (arka plandan ayrışsın diye canlı renk + koyu kontur) */
+  .site-name {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff1f4b, #ff8a00, #ffd000, #19c37d, #1e88ff, #7b3fe4, #ff1f4b);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,.2));
+  }
+  #unmute {
+    display: none; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: #ffd000; color: #111; font: inherit; font-weight: 800; font-size: 1.05rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  }
+
+  #playbtn {
+    display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    padding: 18px 34px; border: 0; border-radius: 999px; cursor: pointer;
+    background: #ffd000; color: #111; font: inherit; font-weight: 800; font-size: 1.3rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  }
+  #verr {
+    display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: min(90vw, 520px); padding: 20px 24px; border-radius: 12px;
+    background: rgba(0,0,0,.85); color: #fff; text-align: center; line-height: 1.6;
+  }
+  #verr a { color: #ffd000; }
+
+  /* Video kutusu: yüzde yükseklik sorunu olmasın diye boyut açıkça verildi */
+  .intro-frame { position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); aspect-ratio: auto; background: #000; }
+  .intro-frame iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 </style>
 </head>
 <body class="lock" data-bg="rainbow">
@@ -347,6 +414,9 @@
 <!-- Açılış videosu: bir kere oynar, bitince kapanır -->
 <div id="intro">
   <div class="intro-frame"><div id="yt"></div></div>
+  <button id="playbtn" type="button">▶ Videoyu başlat</button>
+  <div id="verr"></div>
+  <button id="unmute" type="button">🔊 Sesi aç</button>
   <button id="skip" type="button">Videoyu geç</button>
 </div>
 
@@ -355,30 +425,27 @@
   <!-- SİTE ADI + SLOGAN + ELEKTRONİK PARÇA ÇİZİMLERİ -->
   <div class="brand">
     <div>
-      <!-- "SİTE ADI" yazan yeri kendi site adınla değiştir -->
-      <div class="site-name">SİTE ADI</div>
+      <!-- Site adı: gökkuşağı renkli yazı -->
+      <div class="site-name" aria-label="SUPRINT">SUPRINT</div>
       <div class="tagline" id="tagline" aria-label="Hayalden Gerçeğe">Hayalden Gerçeğe</div>
     </div>
 
     <div class="parts" aria-hidden="true">
 
-      <!-- Arduino Uno -->
-      <svg class="part" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="10" width="200" height="130" rx="10" fill="#00878f"/>
-        <rect x="0" y="28" width="46" height="42" rx="3" fill="#b9c2c9" stroke="#8a949b"/>
-        <rect x="0" y="92" width="38" height="38" rx="3" fill="#1b1b1b"/>
-        <rect x="68" y="13" width="124" height="12" rx="1" fill="#1b1b1b"/>
-        <line x1="74" y1="19" x2="188" y2="19" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
-        <rect x="60" y="125" width="144" height="12" rx="1" fill="#1b1b1b"/>
-        <line x1="66" y1="131" x2="200" y2="131" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
-        <rect x="98" y="58" width="78" height="24" rx="2" fill="#222"/>
-        <line x1="102" y1="55" x2="172" y2="55" stroke="#aaa" stroke-width="3" stroke-dasharray="3 4"/>
-        <line x1="102" y1="85" x2="172" y2="85" stroke="#aaa" stroke-width="3" stroke-dasharray="3 4"/>
-        <circle cx="72" cy="48" r="9" fill="#d9dde0"/>
-        <circle cx="72" cy="48" r="6" fill="#c0392b"/>
-        <rect x="190" y="52" width="8" height="5" rx="1" fill="#ffd54a"/>
-        <text x="62" y="112" fill="#fff" font-size="17" font-weight="700" font-family="Arial, sans-serif">UNO</text>
-        <text x="112" y="112" fill="#fff" font-size="20" font-family="Arial, sans-serif">∞</text>
+      <!-- Arduino Nano -->
+      <svg class="part" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="12" width="192" height="76" rx="6" fill="#0d6e8a"/>
+        <rect x="0" y="32" width="28" height="30" rx="3" fill="#b9c2c9" stroke="#8a949b"/>
+        <rect x="38" y="12" width="162" height="11" fill="#1b1b1b"/>
+        <line x1="42" y1="17.5" x2="196" y2="17.5" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
+        <rect x="38" y="77" width="162" height="11" fill="#1b1b1b"/>
+        <line x1="42" y1="82.5" x2="196" y2="82.5" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
+        <rect x="112" y="36" width="30" height="30" rx="2" fill="#222"/>
+        <path d="M116 33H138M116 69H138M109 41V62M145 41V62" stroke="#aaa" stroke-width="3" stroke-dasharray="3 3" fill="none"/>
+        <rect x="62" y="41" width="24" height="18" rx="2" fill="#222"/>
+        <circle cx="46" cy="50" r="6" fill="#d9dde0"/><circle cx="46" cy="50" r="3.8" fill="#c0392b"/>
+        <rect x="94" y="30" width="6" height="4" rx="1" fill="#ffd54a"/><rect x="94" y="66" width="6" height="4" rx="1" fill="#7CFC7C"/>
+        <text x="152" y="56" fill="#fff" font-size="15" font-weight="700" font-family="Arial, sans-serif">NANO</text>
       </svg>
 
       <!-- Buzzer -->
@@ -461,19 +528,19 @@
       <div class="cards">
         <!-- Fotoğrafı değiştirmek için src içindeki dosya adını kendi fotoğrafınla değiştir -->
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-1.jpg" alt="3D ürün 1" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-1.jpg" alt="3D ürün 1" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body"><h3>Ürün Adı 1</h3></div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-2.jpg" alt="3D ürün 2" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-2.jpg" alt="3D ürün 2" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body"><h3>Ürün Adı 2</h3></div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-3.jpg" alt="3D ürün 3" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-3.jpg" alt="3D ürün 3" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body"><h3>Ürün Adı 3</h3></div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-4.jpg" alt="3D ürün 4" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-4.jpg" alt="3D ürün 4" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body"><h3>Ürün Adı 4</h3></div>
         </article>
       </div>
@@ -481,31 +548,31 @@
 
     <!-- SAĞ: ARDUINO YARDIMLI 3D ÜRÜNLER -->
     <section class="col arduino" id="arduino">
-      <h2>Arduino Destekli 3D Ürünler</h2>
+      <div class="col-head"><h2>Arduino Destekli 3D Ürünler</h2></div>
       <div class="cards">
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-1.jpg" alt="Arduino ürün 1" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-1.jpg" alt="Arduino ürün 1" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body">
             <h3>Arduino Ürün Adı 1</h3>
             <p>Kısa ürün tanıtımı buraya yazılır.</p>
           </div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-2.jpg" alt="Arduino ürün 2" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-2.jpg" alt="Arduino ürün 2" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body">
             <h3>Arduino Ürün Adı 2</h3>
             <p>Kısa ürün tanıtımı buraya yazılır.</p>
           </div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-3.jpg" alt="Arduino ürün 3" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-3.jpg" alt="Arduino ürün 3" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body">
             <h3>Arduino Ürün Adı 3</h3>
             <p>Kısa ürün tanıtımı buraya yazılır.</p>
           </div>
         </article>
         <article class="card">
-          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-4.jpg" alt="Arduino ürün 4" onerror="this.remove()"></div>
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-4.jpg" alt="Arduino ürün 4" loading="lazy" decoding="async" onerror="this.remove()"></div>
           <div class="body">
             <h3>Arduino Ürün Adı 4</h3>
             <p>Kısa ürün tanıtımı buraya yazılır.</p>
@@ -530,10 +597,8 @@
     <!-- İLETİŞİM -->
     <p class="contact-lead">Ürünlerimiz dikkatinizi çektiyse</p>
     <ul class="contact" id="iletisim">
-      <li><strong>Telefon</strong><a href="tel:+905000000000">0 500 000 00 00</a></li>
-      <li><strong>E-posta</strong><a href="mailto:info@ornek.com">info@ornek.com</a></li>
-      <li><strong>Instagram</strong><a href="https://instagram.com/kullaniciadi" target="_blank" rel="noopener">@kullaniciadi</a></li>
-      <li><strong>Adres</strong><span>Mahalle, Sokak No, İlçe / Şehir</span></li>
+      <li><strong>Telefon</strong><a href="tel:+905427479881">0542 747 98 81</a></li>
+      <li><strong>E-posta</strong><a href="mailto:suppprintt.o.s.e.f@gmail.com">suppprintt.o.s.e.f@gmail.com</a></li>
     </ul>
   </section>
 
@@ -555,7 +620,12 @@
   /* ===== AÇILIŞ VİDEOSU ===== */
   /* Kendi video ID'ni aşağıya yaz.
      Örnek link: https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  ID: dQw4w9WgXcQ */
-  var VIDEO_ID = "VIDEO_ID";
+  var VIDEO_ID = "2NNObv0WrCU";
+  /* Buraya tam link yapıştırsan bile ID otomatik ayıklanır */
+  (function () {
+    var m = String(VIDEO_ID).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    if (m) VIDEO_ID = m[1];
+  })();
 
   var intro = document.getElementById("intro");
   var closed = false;
@@ -572,24 +642,72 @@
 
   /* YouTube IFrame API: video bitince closeIntro çalışır */
   var tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/watch?v=2NNObv0WrCU";
+  tag.src = "https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
 
+  var player;
   function onYouTubeIframeAPIReady() {
-    new YT.Player("yt", {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(VIDEO_ID)) { showError({ data: "geçersiz video ID" }); return; }
+    player = new YT.Player("yt", {
       videoId: VIDEO_ID,
       width: "100%",
       height: "100%",
-      playerVars: { autoplay: 1, mute: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+      playerVars: Object.assign({ autoplay: 1, mute: 0, rel: 0, playsinline: 1, modestbranding: 1 }, /^https?:/.test(location.protocol) ? { origin: location.origin } : {}),
       events: {
-        onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+        onReady: function (e) {
+          e.target.unMute();
+          e.target.setVolume(100);
+          e.target.playVideo();
+          /* Tarayıcı sesli otomatik oynatmayı engellerse sessiz başlat ve "Sesi aç" butonunu göster */
+          setTimeout(function () {
+            if (!closed && player.getPlayerState() !== 1) fallbackMuted();
+          }, 1500);
+          setTimeout(function () {
+            if (!closed && !failed && player.getPlayerState() !== 1) playBtn.style.display = "block";
+          }, 3500);
+        },
+        onAutoplayBlocked: fallbackMuted,
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.ENDED) closeIntro();
         },
-        onError: closeIntro
+        onError: showError
       }
     });
   }
+
+  var failed = false;
+  var playBtn = document.getElementById("playbtn");
+  var errBox = document.getElementById("verr");
+  function showError(e) {
+    failed = true;
+    playBtn.style.display = "none";
+    errBox.innerHTML = "Video oynatılamadı (hata kodu: " + e.data + ").<br>" +
+      "Siteyi dosyaya çift tıklayıp açtıysan YouTube izin vermez; siteyi bir adrese yükleyip öyle aç.<br>" +
+      '<a href="https://www.youtube.com/watch?v=' + VIDEO_ID + '" target="_blank" rel="noopener">Videoyu YouTube\'da aç</a>';
+    errBox.style.display = "block";
+  }
+  playBtn.addEventListener("click", function () {
+    playBtn.style.display = "none";
+    player.unMute(); player.setVolume(100); player.playVideo();
+  });
+  var unmuteBtn = document.getElementById("unmute");
+  function fallbackMuted() {
+    if (closed) return;
+    player.mute();
+    player.playVideo();
+    unmuteBtn.style.display = "block";
+  }
+  function turnSoundOn() {
+    if (!player) return;
+    player.unMute();
+    player.setVolume(100);
+    unmuteBtn.style.display = "none";
+  }
+  unmuteBtn.addEventListener("click", turnSoundOn);
+  /* Ziyaretçi açılış ekranında herhangi bir yere dokunursa da ses açılır */
+  intro.addEventListener("pointerdown", function () {
+    if (unmuteBtn.style.display === "block") turnSoundOn();
+  });
 
   /* İnternet/engelleme yüzünden video yüklenmezse site kilitli kalmasın */
   setTimeout(function () {
