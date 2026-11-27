@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Ürünler ve Arduino Destekli Tasarımlar</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --ink: #14202b;
+    --muted: #55656f;
+    --accent: #0b7a75;
+    --accent-2: #f2b705;
+    --card: #ffffff;
+    --line: #d3dbe3;
+    --ph: #dfe6ed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1820;
+      --ink: #e9f0f5;
+      --muted: #9aabb6;
+      --accent: #3fc2bb;
+      --accent-2: #f2b705;
+      --card: #172430;
+      --line: #263644;
+      --ph: #1f303d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.65;
+  }
+  body.lock { overflow: hidden; }
+
+  /* ---------- Açılış videosu (tek seferlik) ---------- */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .8s ease;
+  }
+  #intro.hide { opacity: 0; pointer-events: none; }
+  .intro-frame {
+    width: min(100vw, 177.78vh);   /* 16:9 oranını korur */
+    aspect-ratio: 16 / 9;
+  }
+  .intro-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #skip {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255,255,255,.9);
+    color: #111;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #skip:hover { background: #fff; }
+  #skip:focus-visible, a:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Sayfa ---------- */
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 56px 20px 90px; }
+
+  /* Site adı + elektronik parça çizimleri */
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px 32px;
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    border-bottom: 2px solid var(--line);
+  }
+  .site-name {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .tagline {
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+  .parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 22px;
+  }
+  .part { height: 84px; width: auto; flex: none; }
+  @media (max-width: 560px) { .part { height: 62px; } }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    line-height: 1.1;
+  }
+  .hero p { margin: 0; color: var(--muted); max-width: 58ch; font-size: 1.1rem; }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  .col h2 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    font-size: 1.5rem;
+    border-bottom: 4px solid var(--accent-2);
+    display: inline-block;
+  }
+  .col.arduino h2 { border-bottom-color: var(--accent); }
+
+  .cards { display: grid; gap: 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--ph);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card .body { padding: 14px 18px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* 3D ürünler: yan yana iki foto */
+  .col.d3 .cards { grid-template-columns: 1fr 1fr; }
+  .col.d3 .photo { aspect-ratio: 1 / 1; }
+
+  /* ---------- Pazarlama + ok + iletişim ---------- */
+  .promo {
+    margin-top: 72px;
+    text-align: center;
+  }
+  .promo h2 {
+    margin: 0 auto 14px;
+    max-width: 22ch;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.2;
+  }
+  .promo p {
+    margin: 0 auto;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .arrow {
+    display: block;
+    margin: 28px auto 8px;
+    width: 56px;
+    height: 56px;
+    color: var(--accent);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  .contact-lead {
+    margin: 0 0 22px;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .contact {
+    margin: 0 auto;
+    max-width: 520px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 26px;
+    text-align: left;
+    list-style: none;
+  }
+  .contact li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact li:last-child { border-bottom: 0; }
+  .contact strong { min-width: 96px; }
+  .contact a { color: var(--accent); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+
+  footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 860px) {
+    .columns { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow { animation: none; }
+    #intro { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== v3 eklemeleri ===== */
+  :root {
+    --blob1: rgba(242,183,5,.22); --blob2: rgba(11,122,117,.18); --blob3: rgba(43,125,233,.14);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%230b7a75' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpolygon points='30,12 46,21 46,39 30,48 14,39 14,21'/%3E%3Cpath d='M30 30V48M30 30L46 21M30 30L14 21'/%3E%3Cpath d='M70 84H98V102H112'/%3E%3Ccircle cx='70' cy='84' r='3'/%3E%3Ccircle cx='112' cy='102' r='3'/%3E%3Cpath d='M70 84V66'/%3E%3Ccircle cx='70' cy='63' r='2.5'/%3E%3Cpolygon points='95,20 105,26 105,38 95,44 85,38 85,26'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --blob1: rgba(242,183,5,.08); --blob2: rgba(63,194,187,.12); --blob3: rgba(43,125,233,.10);
+      --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%233fc2bb' stroke-opacity='.14' stroke-width='1.5'%3E%3Cpolygon points='30,12 46,21 46,39 30,48 14,39 14,21'/%3E%3Cpath d='M30 30V48M30 30L46 21M30 30L14 21'/%3E%3Cpath d='M70 84H98V102H112'/%3E%3Ccircle cx='70' cy='84' r='3'/%3E%3Ccircle cx='112' cy='102' r='3'/%3E%3Cpath d='M70 84V66'/%3E%3Ccircle cx='70' cy='63' r='2.5'/%3E%3Cpolygon points='95,20 105,26 105,38 95,44 85,38 85,26'/%3E%3C/svg%3E");
+    }
+  }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 6%, var(--blob1), transparent 38%),
+      radial-gradient(circle at 92% 28%, var(--blob2), transparent 42%),
+      radial-gradient(circle at 18% 88%, var(--blob3), transparent 40%),
+      var(--pattern);
+    background-attachment: fixed;
+  }
+
+  /* Kompakt kartlar: iki ürün yan yana, kare fotoğraf */
+  .cards, .col.d3 .cards { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .photo, .col.d3 .photo { aspect-ratio: 1 / 1; }
+  .card .body { padding: 10px 12px 12px; }
+  .card h3 { font-size: 1rem; }
+  .card p { font-size: .85rem; line-height: 1.45; }
+
+  /* Başlık satırı + hamam böceği */
+  .col-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .col-head h2 { margin: 0 0 4px; }
+  .roach { height: 170px; width: auto; flex: none; margin-bottom: -4px; }
+  .finger { animation: point 1s ease-in-out infinite; }
+  @keyframes point { 50% { transform: translateY(6px); } }
+
+  /* Slogan: harfler dalga gibi zıplar */
+  .tagline span { display: inline-block; white-space: pre; animation: wave 2s ease-in-out infinite; animation-delay: calc(var(--i) * .1s); }
+  @keyframes wave { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-8px); color: var(--accent-2); } }
+
+  /* 3D Ürünlerimiz başlığı: parıltı geçişi */
+  .col.d3 h2 {
+    background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 38%, var(--accent-2) 50%, var(--ink) 62%, var(--ink) 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+
+  /* Arduino başlığı: yanıp sönen LED + neon parlama */
+  .col.arduino h2 { animation: glow 2.2s ease-in-out infinite; }
+  .col.arduino h2::before {
+    content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .5em;
+    border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 14px var(--accent); } }
+  @keyframes blink { to { opacity: .15; } }
+
+  @media (max-width: 560px) { .roach { height: 130px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tagline span, .finger, .col.d3 h2, .col.arduino h2, .col.arduino h2::before { animation: none; }
+  }
+
+  /* ===== Arka plan seçici ===== */
+  html { background-color: var(--bg); }
+  body { background: none; }
+  body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  body::after { background-image: var(--pattern); }
+  body[data-bg="plain"]::after { display: none; }
+
+  :root { --g1:#ffb3c6; --g2:#ffe29a; --g3:#a8f0d8; --g4:#a9d3ff; --g5:#d4b8ff; }
+  @media (prefers-color-scheme: dark) { body::before { filter: brightness(.45); } }
+
+  body[data-bg="rainbow"]::before {
+    background: linear-gradient(120deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g1));
+    background-size: 400% 400%;
+    animation: bgmove 18s ease-in-out infinite;
+  }
+  @keyframes bgmove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  body[data-bg="blobs"]::before {
+    background:
+      radial-gradient(circle at 10% 6%, var(--blob1), transparent 38%),
+      radial-gradient(circle at 92% 28%, var(--blob2), transparent 42%),
+      radial-gradient(circle at 18% 88%, var(--blob3), transparent 40%);
+  }
+  body[data-bg="sunset"]::before { background: linear-gradient(160deg, #ffd6a5, #ffadad 45%, #cdb4db); }
+  body[data-bg="ocean"]::before  { background: linear-gradient(160deg, #caf0f8, #90e0ef 45%, #a2b6ff); }
+  body[data-bg="custom"]::before { background: var(--img) center / cover no-repeat; filter: none; }
+  body[data-bg="custom"]::after  { display: none; }
+
+  #bgbtn {
+    position: fixed; left: 16px; bottom: 16px; z-index: 900;
+    padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--ink); color: var(--bg); font: inherit; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  #bgpanel {
+    position: fixed; left: 16px; bottom: 66px; z-index: 900;
+    background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px; display: none; gap: 8px; flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); min-width: 190px;
+  }
+  #bgpanel.open { display: flex; }
+  #bgpanel button, #bgpanel label {
+    font: inherit; text-align: left; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+  }
+  #bgpanel button:hover, #bgpanel label:hover, #bgpanel .on { border-color: var(--accent); background: var(--ph); }
+  #bgpanel input { display: none; }
+  @media (prefers-reduced-motion: reduce) { body[data-bg="rainbow"]::before { animation: none; } }
+</style>
+</head>
+<body class="lock" data-bg="rainbow">
+
+<!-- Açılış videosu: bir kere oynar, bitince kapanır -->
+<div id="intro">
+  <div class="intro-frame"><div id="yt"></div></div>
+  <button id="skip" type="button">Videoyu geç</button>
+</div>
+
+<div class="wrap">
+
+  <!-- SİTE ADI + SLOGAN + ELEKTRONİK PARÇA ÇİZİMLERİ -->
+  <div class="brand">
+    <div>
+      <!-- "SİTE ADI" yazan yeri kendi site adınla değiştir -->
+      <div class="site-name">SİTE ADI</div>
+      <div class="tagline" id="tagline" aria-label="Hayalden Gerçeğe">Hayalden Gerçeğe</div>
+    </div>
+
+    <div class="parts" aria-hidden="true">
+
+      <!-- Arduino Uno -->
+      <svg class="part" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="10" width="200" height="130" rx="10" fill="#00878f"/>
+        <rect x="0" y="28" width="46" height="42" rx="3" fill="#b9c2c9" stroke="#8a949b"/>
+        <rect x="0" y="92" width="38" height="38" rx="3" fill="#1b1b1b"/>
+        <rect x="68" y="13" width="124" height="12" rx="1" fill="#1b1b1b"/>
+        <line x1="74" y1="19" x2="188" y2="19" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
+        <rect x="60" y="125" width="144" height="12" rx="1" fill="#1b1b1b"/>
+        <line x1="66" y1="131" x2="200" y2="131" stroke="#e8c15a" stroke-width="4" stroke-dasharray="4 5.2"/>
+        <rect x="98" y="58" width="78" height="24" rx="2" fill="#222"/>
+        <line x1="102" y1="55" x2="172" y2="55" stroke="#aaa" stroke-width="3" stroke-dasharray="3 4"/>
+        <line x1="102" y1="85" x2="172" y2="85" stroke="#aaa" stroke-width="3" stroke-dasharray="3 4"/>
+        <circle cx="72" cy="48" r="9" fill="#d9dde0"/>
+        <circle cx="72" cy="48" r="6" fill="#c0392b"/>
+        <rect x="190" y="52" width="8" height="5" rx="1" fill="#ffd54a"/>
+        <text x="62" y="112" fill="#fff" font-size="17" font-weight="700" font-family="Arial, sans-serif">UNO</text>
+        <text x="112" y="112" fill="#fff" font-size="20" font-family="Arial, sans-serif">∞</text>
+      </svg>
+
+      <!-- Buzzer -->
+      <svg class="part" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="45" cy="48" r="38" fill="#1c1c1c"/>
+        <circle cx="45" cy="48" r="31" fill="none" stroke="#3b3b3b" stroke-width="2"/>
+        <circle cx="45" cy="48" r="7" fill="#050505" stroke="#555"/>
+        <text x="22" y="34" fill="#ddd" font-size="15" font-weight="700" font-family="Arial, sans-serif">+</text>
+        <rect x="30" y="84" width="4" height="22" fill="#d4af37"/>
+        <rect x="56" y="84" width="4" height="22" fill="#d4af37"/>
+        <path d="M91 34 q9 14 0 28" fill="none" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/>
+        <path d="M99 26 q15 22 0 44" fill="none" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Breadboard -->
+      <svg class="part" viewBox="0 0 220 136" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse">
+            <rect x="3" y="3" width="3" height="3" rx=".6" fill="#4a4a4a"/>
+          </pattern>
+        </defs>
+        <rect x="4" y="4" width="212" height="128" rx="8" fill="#f1efe9" stroke="#c9c5b8"/>
+        <line x1="14" y1="14" x2="206" y2="14" stroke="#e63946" stroke-width="2"/>
+        <rect x="14" y="18" width="192" height="18" fill="url(#holes)"/>
+        <rect x="14" y="38" width="192" height="18" fill="url(#holes)" opacity="0"/>
+        <line x1="14" y1="40" x2="206" y2="40" stroke="#2b7de9" stroke-width="2"/>
+        <rect x="14" y="50" width="192" height="27" fill="url(#holes)"/>
+        <rect x="10" y="80" width="200" height="8" fill="#d9d5c8"/>
+        <rect x="14" y="92" width="192" height="27" fill="url(#holes)"/>
+        <path d="M110 59 C 130 20, 170 20, 168 62" fill="none" stroke="#2b7de9" stroke-width="3" stroke-linecap="round"/>
+        <path d="M38 101 C 60 130, 100 130, 122 101" fill="none" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="62" cy="62" r="8" fill="#e63946"/>
+        <rect x="53" y="62" width="18" height="6" fill="#e63946"/>
+        <ellipse cx="59" cy="59" rx="2.5" ry="3.5" fill="#fff" opacity=".5"/>
+      </svg>
+
+      <!-- LED -->
+      <svg class="part" viewBox="0 0 50 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 45 V28 a15 15 0 0 1 30 0 V45 Z" fill="#e63946"/>
+        <rect x="6" y="45" width="38" height="7" rx="2" fill="#c42f3b"/>
+        <rect x="14" y="52" width="3" height="44" fill="#c9ced2"/>
+        <rect x="33" y="52" width="3" height="34" fill="#c9ced2"/>
+        <ellipse cx="19" cy="22" rx="3" ry="7" fill="#fff" opacity=".45"/>
+      </svg>
+
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Hayal ettiğiniz ürünleri 3D baskıyla hayata geçiriyoruz</h1>
+    <p>Dekoratif 3D ürünlerden Arduino destekli akıllı tasarımlara kadar hepsini kendi el emeğimizle üretiyoruz.</p>
+  </header>
+
+  <div class="columns">
+
+    <!-- SOL: 3D ÜRÜNLERİMİZ -->
+    <section class="col d3" id="uc-boyutlu">
+      <div class="col-head">
+        <h2>3D Ürünlerimiz</h2>
+        <!-- Havalı gözlüklü hamam böceği, aşağıdaki ürünleri gösteriyor -->
+        <svg class="roach" viewBox="0 0 130 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50 30 Q38 10 24 6 M70 30 Q82 10 98 6" fill="none" stroke="#4a2408" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="60" cy="95" rx="30" ry="42" fill="#7a3e12"/>
+          <ellipse cx="60" cy="98" rx="19" ry="34" fill="#c98a4b"/>
+          <path d="M43 80H77M42 95H78M43 110H77M46 124H74" stroke="#a86a2e" stroke-width="2" fill="none"/>
+          <ellipse cx="60" cy="42" rx="21" ry="18" fill="#8a4a1a"/>
+          <rect x="37" y="35" width="21" height="13" rx="5" fill="#111"/>
+          <rect x="62" y="35" width="21" height="13" rx="5" fill="#111"/>
+          <path d="M58 40H62" stroke="#111" stroke-width="3"/>
+          <path d="M42 38l6-1M67 38l6-1" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+          <path d="M50 54 Q61 62 72 51" fill="none" stroke="#3a1a06" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M88 78 Q108 90 94 110" fill="none" stroke="#6a3410" stroke-width="7" stroke-linecap="round"/>
+          <path d="M34 78 Q14 86 16 110" fill="none" stroke="#6a3410" stroke-width="7" stroke-linecap="round"/>
+          <g class="finger"><circle cx="16" cy="116" r="6" fill="#8a4a1a"/><path d="M16 120V138" stroke="#8a4a1a" stroke-width="4.5" stroke-linecap="round"/></g>
+          <path d="M48 130L44 160M72 130L76 160" stroke="#6a3410" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="38" cy="165" rx="12" ry="6" fill="#111"/><rect x="26" y="168" width="24" height="3" rx="1.5" fill="#fff"/>
+          <ellipse cx="82" cy="165" rx="12" ry="6" fill="#111"/><rect x="70" y="168" width="24" height="3" rx="1.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="cards">
+        <!-- Fotoğrafı değiştirmek için src içindeki dosya adını kendi fotoğrafınla değiştir -->
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-1.jpg" alt="3D ürün 1" onerror="this.remove()"></div>
+          <div class="body"><h3>Ürün Adı 1</h3></div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-2.jpg" alt="3D ürün 2" onerror="this.remove()"></div>
+          <div class="body"><h3>Ürün Adı 2</h3></div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-3.jpg" alt="3D ürün 3" onerror="this.remove()"></div>
+          <div class="body"><h3>Ürün Adı 3</h3></div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/3d-urun-4.jpg" alt="3D ürün 4" onerror="this.remove()"></div>
+          <div class="body"><h3>Ürün Adı 4</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SAĞ: ARDUINO YARDIMLI 3D ÜRÜNLER -->
+    <section class="col arduino" id="arduino">
+      <h2>Arduino Destekli 3D Ürünler</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-1.jpg" alt="Arduino ürün 1" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Arduino Ürün Adı 1</h3>
+            <p>Kısa ürün tanıtımı buraya yazılır.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-2.jpg" alt="Arduino ürün 2" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Arduino Ürün Adı 2</h3>
+            <p>Kısa ürün tanıtımı buraya yazılır.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-3.jpg" alt="Arduino ürün 3" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Arduino Ürün Adı 3</h3>
+            <p>Kısa ürün tanıtımı buraya yazılır.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-4.jpg" alt="Arduino ürün 4" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Arduino Ürün Adı 4</h3>
+            <p>Kısa ürün tanıtımı buraya yazılır.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- PAZARLAMA -->
+  <section class="promo">
+    <h2>Her ürün özenle tasarlanır, tek tek üretilir</h2>
+    <p>Dayanıklı malzemeler, hassas baskı ve istediğiniz renk ile boyutta üretim seçenekleri sunuyoruz. İster hediyelik, ister akıllı bir proje için; fikrinizi bize anlatın, birlikte ürüne dönüştürelim.</p>
+
+    <!-- Aşağı ok -->
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 4v16"/>
+      <path d="M5 13l7 7 7-7"/>
+    </svg>
+
+    <!-- İLETİŞİM -->
+    <p class="contact-lead">Ürünlerimiz dikkatinizi çektiyse</p>
+    <ul class="contact" id="iletisim">
+      <li><strong>Telefon</strong><a href="tel:+905000000000">0 500 000 00 00</a></li>
+      <li><strong>E-posta</strong><a href="mailto:info@ornek.com">info@ornek.com</a></li>
+      <li><strong>Instagram</strong><a href="https://instagram.com/kullaniciadi" target="_blank" rel="noopener">@kullaniciadi</a></li>
+      <li><strong>Adres</strong><span>Mahalle, Sokak No, İlçe / Şehir</span></li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Tüm hakları saklıdır.</footer>
+</div>
+
+<!-- Arka plan seçici -->
+<button id="bgbtn" type="button" aria-expanded="false">🎨 Arka plan</button>
+<div id="bgpanel">
+  <button type="button" data-bg="rainbow">🌈 Rengarenk geçişli</button>
+  <button type="button" data-bg="blobs">🔵 Renk lekeleri</button>
+  <button type="button" data-bg="sunset">🌅 Gün batımı</button>
+  <button type="button" data-bg="ocean">🌊 Okyanus</button>
+  <button type="button" data-bg="plain">⬜ Sade (desensiz)</button>
+  <label>🖼️ Kendi resmim<input type="file" id="bgfile" accept="image/*"></label>
+</div>
+
+<script>
+  /* ===== AÇILIŞ VİDEOSU ===== */
+  /* Kendi video ID'ni aşağıya yaz.
+     Örnek link: https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  ID: dQw4w9WgXcQ */
+  var VIDEO_ID = "VIDEO_ID";
+
+  var intro = document.getElementById("intro");
+  var closed = false;
+
+  function closeIntro() {
+    if (closed) return;
+    closed = true;
+    intro.classList.add("hide");
+    document.body.classList.remove("lock");
+    setTimeout(function () { intro.style.display = "none"; }, 900);
+  }
+
+  document.getElementById("skip").addEventListener("click", closeIntro);
+
+  /* YouTube IFrame API: video bitince closeIntro çalışır */
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  function onYouTubeIframeAPIReady() {
+    new YT.Player("yt", {
+      videoId: VIDEO_ID,
+      width: "100%",
+      height: "100%",
+      playerVars: { autoplay: 1, mute: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+      events: {
+        onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) closeIntro();
+        },
+        onError: closeIntro
+      }
+    });
+  }
+
+  /* İnternet/engelleme yüzünden video yüklenmezse site kilitli kalmasın */
+  setTimeout(function () {
+    if (typeof YT === "undefined" || !YT.Player) closeIntro();
+  }, 8000);
+
+  /* Slogan harflerini dalga animasyonu için ayır */
+  (function () {
+    var t = document.getElementById("tagline");
+    var txt = t.textContent; t.textContent = "";
+    for (var i = 0; i < txt.length; i++) {
+      var sp = document.createElement("span");
+      sp.textContent = txt[i];
+      sp.style.setProperty("--i", i);
+      t.appendChild(sp);
+    }
+  })();
+
+  /* ===== Arka plan seçici ===== */
+  (function () {
+    var body = document.body, panel = document.getElementById("bgpanel"), btn = document.getElementById("bgbtn");
+    function setBg(v) {
+      body.setAttribute("data-bg", v);
+      [].forEach.call(panel.querySelectorAll("button"), function (b) { b.classList.toggle("on", b.dataset.bg === v); });
+      try { if (v !== "custom") localStorage.setItem("bg", v); } catch (e) {}
+    }
+    btn.addEventListener("click", function () {
+      var o = panel.classList.toggle("open"); btn.setAttribute("aria-expanded", o);
+    });
+    [].forEach.call(panel.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () { setBg(b.dataset.bg); });
+    });
+    document.getElementById("bgfile").addEventListener("change", function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      body.style.setProperty("--img", "url(" + URL.createObjectURL(f) + ")");
+      setBg("custom");
+    });
+    var saved = null; try { saved = localStorage.getItem("bg"); } catch (e) {}
+    setBg(saved || "rainbow");
+  })();
+</script>
+</body>
+</html>
