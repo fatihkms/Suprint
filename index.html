@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<title>3D Ürünler ve Arduino Destekli Tasarımlar</title>
+<title>SUPRINT | Hayalden Gerçeğe</title>
 <style>
   :root {
     --bg: #eef2f6;
@@ -407,6 +407,45 @@
   /* Video kutusu: yüzde yükseklik sorunu olmasın diye boyut açıkça verildi */
   .intro-frame { position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); aspect-ratio: auto; background: #000; }
   .intro-frame iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+  /* Hizalama: iki sütunun kartları aynı yükseklikten başlasın */
+  @media (min-width: 861px) {
+    .col-head { min-height: 170px; }
+  }
+  .card .body { min-height: 5.4rem; }
+
+  /* ===== Karşılama ekranı: Siteyi Aç ===== */
+  #enter {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; padding: 20px; color: #fff;
+    background: linear-gradient(135deg, #0f1820, #0b4f57 55%, #2b3a8f);
+  }
+  .enter-name { font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 800; letter-spacing: -.02em; }
+  .enter-tag { font-style: italic; color: #f2b705; font-size: 1.2rem; margin-bottom: 18px; }
+  #enterbtn {
+    padding: 16px 44px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 1.25rem; font-weight: 800; color: #14202b; background: #f2b705;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  #enterbtn:hover { background: #ffd23f; }
+  #enterbtn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(242,183,5,.6); } 50% { box-shadow: 0 0 0 16px rgba(242,183,5,0); } }
+  #intro.started #enter { display: none; }
+  #intro:not(.started) #skip { display: none; }
+  @media (prefers-reduced-motion: reduce) { #enterbtn { animation: none; } }
+
+  /* Karşılama ekranındaki SUPRINT: akan gökkuşağı renkleri */
+  .enter-name {
+    background: linear-gradient(90deg, #ff1f4b, #ff8a00, #ffd000, #19c37d, #1e88ff, #7b3fe4, #ff1f4b);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,.35));
+    animation: rainbowtext 6s linear infinite;
+  }
+  @keyframes rainbowtext { to { background-position: -300% 0; } }
+  @media (prefers-reduced-motion: reduce) { .enter-name { animation: none; } }
 </style>
 </head>
 <body class="lock" data-bg="rainbow">
@@ -418,11 +457,16 @@
   <div id="verr"></div>
   <button id="unmute" type="button">🔊 Sesi aç</button>
   <button id="skip" type="button">Videoyu geç</button>
+  <div id="enter">
+    <div class="enter-name">SUPRINT</div>
+    <div class="enter-tag">Hayalden Gerçeğe</div>
+    <button id="enterbtn" type="button">Siteyi Aç</button>
+  </div>
 </div>
 
 <div class="wrap">
 
-  <!-- SİTE ADI + SLOGAN + ELEKTRONİK PARÇA ÇİZİMLERİ -->
+  <!-- SUPRINT + SLOGAN + ELEKTRONİK PARÇA ÇİZİMLERİ -->
   <div class="brand">
     <div>
       <!-- Site adı: gökkuşağı renkli yazı -->
@@ -548,7 +592,7 @@
 
     <!-- SAĞ: ARDUINO YARDIMLI 3D ÜRÜNLER -->
     <section class="col arduino" id="arduino">
-      <div class="col-head"><h2>Arduino Destekli 3D Ürünler</h2></div>
+      <div class="col-head"><div class="col-head"><h2>Arduino Destekli 3D Ürünler</h2></div></div>
       <div class="cards">
         <article class="card">
           <div class="photo">Fotoğraf ekle<img src="foto/arduino-urun-1.jpg" alt="Arduino ürün 1" loading="lazy" decoding="async" onerror="this.remove()"></div>
@@ -597,8 +641,8 @@
     <!-- İLETİŞİM -->
     <p class="contact-lead">Ürünlerimiz dikkatinizi çektiyse</p>
     <ul class="contact" id="iletisim">
-      <li><strong>Telefon</strong><a href="tel:+905427479881">0542 XXX XX XX</a></li>
-      <li><strong>E-posta</strong><a href="mailto:suppprintt.o.s.e.f@gmail.com">XXXXXXX@XXXXXX.com</a></li>
+      <li><strong>Telefon</strong><a href="tel:+90542XXXXX81">0542 XXX XX 81</a></li>
+      <li><strong>E-posta</strong><a href="mailto:suprxxxxxx.x.x.x.x@xxxx.xxx">suprxxxxxx.x.x.x.x@xxxx.xxx</a></li>
     </ul>
   </section>
 
@@ -620,7 +664,7 @@
   /* ===== AÇILIŞ VİDEOSU ===== */
   /* Kendi video ID'ni aşağıya yaz.
      Örnek link: https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  ID: dQw4w9WgXcQ */
-  var VIDEO_ID = "2NNObv0WrCU";
+  var VIDEO_ID = "https://www.youtube.com/shorts/gHmDLVt7zVA";
   /* Buraya tam link yapıştırsan bile ID otomatik ayıklanır */
   (function () {
     var m = String(VIDEO_ID).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
@@ -645,8 +689,23 @@
   tag.src = "https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
 
-  var player;
+  var player, apiReady = false, wantStart = false;
   function onYouTubeIframeAPIReady() {
+    apiReady = true;
+    if (wantStart) createPlayer();
+  }
+  /* "Siteyi Aç" tıklanınca video SESLİ başlar, bitince kapanır */
+  document.getElementById("enterbtn").addEventListener("click", function () {
+    intro.classList.add("started");
+    wantStart = true;
+    if (apiReady) createPlayer();
+    /* YouTube 8 sn içinde yüklenemezse site kilitli kalmasın */
+    setTimeout(function () {
+      if (typeof YT === "undefined" || !YT.Player) closeIntro();
+    }, 8000);
+  });
+  function createPlayer() {
+    if (player) return;
     if (!/^[A-Za-z0-9_-]{11}$/.test(VIDEO_ID)) { showError({ data: "geçersiz video ID" }); return; }
     player = new YT.Player("yt", {
       videoId: VIDEO_ID,
@@ -705,14 +764,12 @@
   }
   unmuteBtn.addEventListener("click", turnSoundOn);
   /* Ziyaretçi açılış ekranında herhangi bir yere dokunursa da ses açılır */
-  intro.addEventListener("pointerdown", function () {
-    if (unmuteBtn.style.display === "block") turnSoundOn();
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if (!closed && unmuteBtn.style.display === "block") turnSoundOn();
+    }, { passive: true });
   });
 
-  /* İnternet/engelleme yüzünden video yüklenmezse site kilitli kalmasın */
-  setTimeout(function () {
-    if (typeof YT === "undefined" || !YT.Player) closeIntro();
-  }, 8000);
 
   /* Slogan harflerini dalga animasyonu için ayır */
   (function () {
