@@ -446,6 +446,32 @@
   }
   @keyframes rainbowtext { to { background-position: -300% 0; } }
   @media (prefers-reduced-motion: reduce) { .enter-name { animation: none; } }
+
+  /* Sağ kenar rozeti: O.S.E.F */
+  #osef {
+    position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 14px 8px; border-radius: 999px;
+    background: #0f1820; border: 2px solid #f2b705;
+    box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  }
+  #osef svg { width: 26px; height: 26px; animation: spin 8s linear infinite; }
+  #osef span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-weight: 800; font-size: 1.35rem; letter-spacing: .18em;
+    background: linear-gradient(0deg, #ff1f4b, #ff8a00, #ffd000, #19c37d, #1e88ff, #7b3fe4, #ff1f4b);
+    background-size: 100% 300%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: osefmove 5s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes osefmove { to { background-position: 0 -300%; } }
+  @media (max-width: 700px) {
+    .wrap { padding-right: 58px; }
+    #osef { right: 6px; padding: 10px 6px; }
+    #osef span { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #osef svg, #osef span { animation: none; } }
 </style>
 </head>
 <body class="lock" data-bg="rainbow">
@@ -647,6 +673,15 @@
   </section>
 
   <footer>© 2026 Tüm hakları saklıdır.</footer>
+</div>
+
+<!-- Sağ kenar rozeti -->
+<div id="osef" aria-label="O.S.E.F">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#f2b705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3.2"/>
+    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+  </svg>
+  <span>O.S.E.F</span>
 </div>
 
 <!-- Arka plan seçici -->
