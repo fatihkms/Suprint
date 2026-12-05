@@ -766,6 +766,36 @@
   /* Açılış bu oturumda bir kez izlendiyse tekrar gösterme (Ana Sayfa'ya dönünce) */
   .skip-intro #intro { display: none !important; }
   .skip-intro body.lock { overflow: visible; }
+
+  /* Açılışta uçan uzay mekiği */
+  #shuttle { position: absolute; left: 0; top: 0; width: 230px; z-index: 0; pointer-events: none; will-change: transform; animation: shuttlefly 3.4s cubic-bezier(.45,.05,.85,.5) .2s both; }
+  #shuttle svg { display: block; width: 100%; height: auto; }
+  #shuttle .trail {
+    position: absolute; right: 88%; top: 50%; width: 360px; height: 16px; margin-top: -8px; border-radius: 50%;
+    background: linear-gradient(to left, rgba(255,214,102,.9), rgba(255,140,50,.5) 40%, rgba(255,255,255,0));
+  }
+  #shuttle .flame { transform-box: fill-box; transform-origin: right center; animation: flicker .12s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scaleX(.75); } to { transform: scaleX(1.1); } }
+  @keyframes shuttlefly {
+    from { transform: translate3d(-30vw, 85vh, 0) rotate(-28deg); }
+    to   { transform: translate3d(125vw, -30vh, 0) rotate(-28deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { #shuttle { display: none !important; } }
+
+  /* Açılış ekranı: yıldızlı uzay + yazılar mekiğin önünde */
+  #enter {
+    background:
+      radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+      radial-gradient(2px 2px at 82% 12%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 30% 72%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 80%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 55% 28%, #fff, transparent),
+      radial-gradient(2px 2px at 92% 56%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 62%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 44% 90%, #fff, transparent),
+      linear-gradient(135deg, #0f1820, #0b4f57 55%, #2b3a8f);
+  }
+  #enter .enter-name, #enter .enter-tag, #enter #enterbtn { position: relative; z-index: 1; }
 </style>
 </head>
 <body class="lock" data-bg="rainbow">
@@ -778,6 +808,27 @@
   <button id="unmute" type="button">🔊 Sesi aç</button>
   <button id="skip" type="button">Videoyu geç</button>
   <div id="enter">
+    <!-- Açılışta uçan uzay mekiği -->
+    <div id="shuttle" aria-hidden="true">
+      <div class="trail"></div>
+      <svg viewBox="-60 0 260 80" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+        <defs>
+          <linearGradient id="flm" x1="1" x2="0"><stop offset="0" stop-color="#ffd54a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+        </defs>
+        <g class="flame">
+          <path d="M12 31 L-58 40 L12 49 Z" fill="url(#flm)"/>
+          <path d="M12 35 L-30 40 L12 45 Z" fill="#fff6c8"/>
+        </g>
+        <path d="M20 28 L8 6 L34 6 L50 27 Z" fill="#f4f6f8" stroke="#9aa7ad" stroke-width="1.5"/>
+        <path d="M10 40 Q10 28 40 26 L150 26 Q185 28 195 40 Q185 52 150 54 L40 54 Q10 52 10 40 Z" fill="#f4f6f8" stroke="#9aa7ad" stroke-width="1.5"/>
+        <path d="M165 27 Q190 30 196 40 Q190 50 165 53 Z" fill="#2b3a41"/>
+        <path d="M148 30 L168 31 L171 37 L148 37 Z" fill="#1e88ff"/>
+        <path d="M60 52 L124 52 L42 76 L30 76 Z" fill="#dfe5ea" stroke="#9aa7ad" stroke-width="1.5"/>
+        <rect x="2" y="30" width="10" height="6" rx="2" fill="#555"/><rect x="2" y="44" width="10" height="6" rx="2" fill="#555"/>
+        <text x="66" y="45" font-size="13" font-weight="800" fill="#0b7a75" font-family="Arial, sans-serif">SUPRINT</text>
+      </svg>
+    </div>
+
     <div class="enter-name">SUPRINT</div>
     <div class="enter-tag">Hayalden Gerçeğe</div>
     <button id="enterbtn" type="button">Siteyi Aç</button>
