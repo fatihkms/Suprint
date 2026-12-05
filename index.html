@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>try { if (sessionStorage.getItem("introSeen") === "1") document.documentElement.classList.add("skip-intro"); } catch (e) {}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -761,6 +762,10 @@
     background: #000; border: 3px solid var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.3);
   }
   .ad-frame video { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+  /* Açılış bu oturumda bir kez izlendiyse tekrar gösterme (Ana Sayfa'ya dönünce) */
+  .skip-intro #intro { display: none !important; }
+  .skip-intro body.lock { overflow: visible; }
 </style>
 </head>
 <body class="lock" data-bg="rainbow">
@@ -1043,10 +1048,18 @@
 
   var intro = document.getElementById("intro");
   var closed = false;
+  var seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+  if (seen) {            /* Daha önce izlendi: açılışı atla */
+    closed = true;
+    intro.style.display = "none";
+    document.body.classList.remove("lock");
+  }
 
   function closeIntro() {
     if (closed) return;
     closed = true;
+    try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
     intro.classList.add("hide");
     document.body.classList.remove("lock");
     setTimeout(function () { intro.style.display = "none"; }, 900);
@@ -1057,7 +1070,7 @@
   /* YouTube IFrame API: video bitince closeIntro çalışır */
   var tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
+  if (!seen) document.head.appendChild(tag);
 
   var player, apiReady = false, wantStart = false;
   function onYouTubeIframeAPIReady() {
