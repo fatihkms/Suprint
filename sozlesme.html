@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Şirket Ana Sözleşmesi | SUPRINT</title>
+<style>
+  :root { --bg:#eef2f6; --ink:#14202b; --muted:#55656f; --accent:#0b7a75; --accent-2:#f2b705; --card:#fff; --line:#d3dbe3; --ph:#dfe6ed;
+          --g1:#ffb3c6; --g2:#ffe29a; --g3:#a8f0d8; --g4:#a9d3ff; --g5:#d4b8ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1820; --ink:#e9f0f5; --muted:#9aabb6; --accent:#3fc2bb; --card:#172430; --line:#263644; --ph:#1f303d;
+            --g1:#735159; --g2:#736645; --g3:#4c6c61; --g4:#4c5f73; --g5:#5f5373; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body { margin:0; position:relative; color:var(--ink); font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif; line-height:1.7; }
+  body::before {
+    content:""; position:fixed; top:0; left:0; z-index:-1; pointer-events:none; width:400%; height:100%;
+    background:linear-gradient(120deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g5),var(--g1));
+    will-change:transform; animation:bgmove 18s ease-in-out infinite;
+  }
+  @keyframes bgmove { 0%,100% { transform:translate3d(0,0,0); } 50% { transform:translate3d(-75%,0,0); } }
+  @media (prefers-reduced-motion: reduce) { body::before { animation:none; width:100%; } html { scroll-behavior:auto; } }
+  a:focus-visible { outline:3px solid var(--accent-2); outline-offset:3px; }
+
+  .wrap { max-width:860px; margin:0 auto; padding:36px 20px 90px; }
+  .back { display:inline-flex; padding:9px 18px; border-radius:999px; background:linear-gradient(90deg,#0b7a75,#2f6fe4); color:#fff; text-decoration:none; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.2); }
+  .back:hover { filter:brightness(1.1); }
+  h1 { margin:40px 0 4px; text-align:center; font-size:clamp(1.8rem,5vw,2.8rem); line-height:1.15; }
+  .draft { text-align:center; margin:0 0 28px; color:var(--muted); font-style:italic; }
+
+  .note, .doc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 26px; }
+  .note { border-left:6px solid var(--accent-2); font-size:.95rem; color:var(--muted); margin-bottom:22px; }
+  .note strong { color:var(--ink); }
+
+  .doc h2 { margin:34px 0 10px; padding-bottom:6px; font-size:1.35rem; border-bottom:4px solid var(--accent-2); display:inline-block; }
+  .doc h2:first-child { margin-top:0; }
+  .doc h3 { margin:22px 0 6px; font-size:1.08rem; color:var(--accent); }
+  .doc p { margin:0 0 10px; }
+  .doc ol, .doc ul { margin:0 0 12px; padding-left:26px; }
+  .doc li { margin-bottom:6px; }
+  .hint { color:var(--muted); font-style:italic; font-size:.92rem; }
+  .tbl { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { padding:8px 12px; border:1px solid var(--line); text-align:left; }
+  th { background:var(--ph); }
+  td.sig { min-width:120px; }
+  .check { list-style:none; padding-left:0; }
+  .check li::before { content:"☐ "; }
+  footer { margin-top:40px; text-align:center; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Ana Sayfa</a>
+
+  <h1>Limited Şirket Ana Sözleşmesi</h1>
+  <p class="draft">Taslak – SUPRINT</p>
+
+  <div class="note">
+    <strong>Önemli not:</strong> Bu metin genel bir taslaktır ve hukuki danışmanlık yerine geçmez. Köşeli parantez [ ] içindeki alanları kendi bilgilerinizle doldurun. Şirket kurulumunda genellikle MERSİS üzerinden Ticaret Bakanlığı'nın standart ana sözleşme modeli kullanılır; bu taslağı o modelle karşılaştırın. İmzadan önce bir avukat, mali müşavir veya ticaret sicil müdürlüğü ile kontrol ettirmeniz önerilir. Bu taslak 6102 sayılı Türk Ticaret Kanunu'na (TTK) göre limited şirket için hazırlanmıştır. Anonim şirket kuracaksanız metin değişir.
+  </div>
+
+  <article class="doc">
+
+    <h2>Birinci Bölüm: Kuruluş</h2>
+
+    <h3>Madde 1 – Kurucu Ortaklar</h3>
+    <p>Aşağıda adı, soyadı, uyruğu ve yerleşim yeri yazılı kurucu ortaklar arasında, TTK hükümlerine göre bir limited şirket kurulmuştur.</p>
+    <div class="tbl"><table>
+      <tr><th>No</th><th>Ad Soyad</th><th>T.C. Kimlik No / Uyruk</th><th>İkametgâh Adresi</th></tr>
+      <tr><td>1</td><td>Ozan Karaca</td><td>xxxxxxxxxxx</td><td>xxxxxxxxxxxxxxxx</td></tr>
+      <tr><td>2</td><td>Fatih Kümüş</td><td>xxxxxxxxxxx</td><td>xxxxxxxxxxxxxxxx</td></tr>
+      <tr><td>3</td><td>Vahit Emirhan Tenil</td><td>xxxxxxxxxxx</td><td>xxxxxxxxxxxxxxxx</td></tr>
+      <tr><td>4</td><td>Sami Yusuf Akçelik</td><td>xxxxxxxxxxx</td><td>xxxxxxxxxxxxxxxx</td></tr>
+      <tr><td>5</td><td>Mesut Kuşçu</td><td>xxxxxxxxxxx</td><td>xxxxxxxxxxxxxxxx</td></tr>
+    </table></div>
+
+    <h3>Madde 2 – Şirketin Unvanı</h3>
+    <p>Şirketin unvanı [SUPRINT 3 Boyutlu Üretim ve Teknoloji Limited Şirketi]dir. Bu sözleşmede "Şirket" olarak anılacaktır. <span class="hint">(Unvanın ticaret sicilinde başka bir şirket tarafından kullanılmadığını kontrol edin.)</span></p>
+
+    <h3>Madde 3 – Şirketin Amaç ve Konusu</h3>
+    <p>Şirketin amaç ve konusu başlıca şunlardır:</p>
+    <ol>
+      <li>3 boyutlu (3D) yazıcılarla dekoratif, hediyelik, işlevsel ve prototip ürünlerin tasarımını, üretimini, satışını, pazarlamasını yapmak.</li>
+      <li>Arduino ve benzeri mikrodenetleyici ve sensör tabanlı elektronik ve akıllı ürünlerin tasarımını, geliştirilmesini, üretimini ve satışını yapmak.</li>
+      <li>Müşterinin isteğine göre özel tasarım, renk ve boyutta üretim hizmeti sunmak.</li>
+      <li>Yukarıdaki ürünlerin internet sitesi, e-ticaret platformları ve diğer kanallar üzerinden yurt içinde ve yurt dışında satışını yapmak.</li>
+      <li>3D baskı, elektronik ve yazılım alanlarında eğitim, atölye, danışmanlık ve teknik hizmetler vermek.</li>
+      <li>Konusuyla ilgili her türlü hammadde, malzeme, makine ve ekipmanın alım, satım, kiralama, ithalat ve ihracatını yapmak.</li>
+      <li>Amaç ve konusunu gerçekleştirmek için gerekli taşınır ve taşınmaz mal edinmek, kiralamak, kiraya vermek, fikri ve sınai mülkiyet haklarını (marka, patent, tasarım vb.) edinmek, kullanmak ve devretmek.</li>
+      <li>Üçüncü kişilerin borçları için kefalet, garanti veya teminat vermemek kaydıyla, amacına uygun her türlü ticari, mali ve idari işlemi yapmak.</li>
+    </ol>
+    <p>Şirket, yukarıda sayılanlar dışında ileride yararlı ve gerekli görülen başka işlere girişmek isterse, ortaklar kurulunun kararıyla ve gerekli ana sözleşme değişikliği yapılarak bu işleri de yapabilir.</p>
+
+    <h3>Madde 4 – Şirketin Merkezi ve Şubeleri</h3>
+    <p>Şirketin merkezi [Antalya / Muratpaşa]'dır. Adresi: [Açık Adres].</p>
+    <p>Adres değişikliği ticaret siciline tescil ve ilan ettirilir; ayrıca Ticaret Bakanlığı'na bildirilir. Şirket, gerekli görürse yurt içinde ve yurt dışında şubeler, temsilcilikler ve irtibat büroları açabilir.</p>
+
+    <h3>Madde 5 – Şirketin Süresi</h3>
+    <p>Şirketin süresi sınırsızdır. <span class="hint">(Süreli olmasını istiyorsanız burada belirtin.)</span></p>
+
+    <h2>İkinci Bölüm: Sermaye ve Paylar</h2>
+
+    <h3>Madde 6 – Sermaye</h3>
+    <p>Şirketin sermayesi [Toplam Sermaye Tutarı] Türk Lirasıdır ve her biri [Tek Pay Değeri] TL değerinde [Toplam Pay Adedi] paya bölünmüştür. Sermaye, kanunda öngörülen asgari tutardan az olamaz.</p>
+    <p>Sermayenin ortaklar arasındaki dağılımı şöyledir:</p>
+    <div class="tbl"><table>
+      <tr><th>Ortak</th><th>Pay Adedi</th><th>Pay Tutarı (TL)</th><th>Sermaye Oranı</th></tr>
+      <tr><td>Ozan Karaca</td><td>20.000</td><td>20.000</td><td>%20</td></tr>
+      <tr><td>Fatih Kümüş</td><td>20.000</td><td>20.000</td><td>%20</td></tr>
+      <tr><td>Vahit Emirhan Tenil</td><td>20.000</td><td>20.000</td><td>%20</td></tr>
+      <tr><td>Sami Yusuf Akçelik</td><td>20.000</td><td>20.000</td><td>%20</td></tr>
+      <tr><td>Mesut Kuşçu</td><td>20.000</td><td>20.000</td><td>%20</td></tr>
+      <tr><th>Toplam</th><th>100.000</th><th>100.000</th><th>%100</th></tr>
+    </table></div>
+
+    <h3>Madde 7 – Sermayenin Ödenmesi</h3>
+    <p>Taahhüt edilen sermayenin [tamamı / en az dörtte biri] şirketin tescilinden önce ödenmiştir. Kalan kısmı 01/01/2029 tarihine kadar ödenecektir. Sermaye nakdi olarak taahhüt edilmiştir. <span class="hint">(Ayni sermaye konulacaksa, ayni sermayenin türü, değeri ve karşılığında verilecek pay açıkça yazılmalıdır.)</span></p>
+
+    <h3>Madde 8 – Pay Devri</h3>
+    <ol>
+      <li>Ortaklar paylarını, bu madde hükümlerine uygun olarak devredebilir.</li>
+      <li>Pay devri için yazılı bir sözleşme yapılması ve ortakların imzalarının noterce onaylanması gerekir.</li>
+      <li>Pay devri, ortaklar kurulunun TTK'da öngörülen çoğunlukla verdiği onay ile geçerlilik kazanır. Onay verilmezse devir hüküm doğurmaz.</li>
+      <li>Ortaklardan biri payını üçüncü bir kişiye devretmek isterse, diğer ortaklar 30 gün içinde aynı koşullarla payı satın alma (ön alım) hakkına sahiptir. <span class="hint">(İsterseniz bu fıkrayı kaldırabilir veya değiştirebilirsiniz.)</span></li>
+      <li>Pay devri ve pay defterine kayıt TTK hükümlerine göre yapılır.</li>
+    </ol>
+
+    <h3>Madde 9 – Ek Ödeme ve Ek Edim Yükümlülüğü</h3>
+    <p>Ortaklara sermaye taahhüdünün dışında ek ödeme yükümlülüğü yüklenmemiştir. Ortaklara yüklenmiş bir ek edim yükümlülüğü yoktur. <span class="hint">(Ek ödeme veya ek edim öngörülecekse bu maddede tutarı ve koşulları belirtilmelidir.)</span></p>
+
+    <h2>Üçüncü Bölüm: Organlar</h2>
+
+    <h3>Madde 10 – Şirketin Organları</h3>
+    <p>Şirketin organları şunlardır:</p>
+    <ul>
+      <li>Genel Kurul (Ortaklar Kurulu)</li>
+      <li>Müdür(ler) (Yönetim organı)</li>
+      <li>Denetim: kanunun öngördüğü hallerde bağımsız denetçi.</li>
+    </ul>
+
+    <h3>Madde 11 – Müdürler (Yönetim ve Temsil)</h3>
+    <ol>
+      <li>Şirketin yönetimi ve temsili, ortaklar arasından veya dışarıdan seçilecek bir veya birden fazla müdüre aittir. Müdürler genel kurul tarafından 5 yıl süreyle seçilir; yeniden seçilebilirler.</li>
+      <li>İlk müdür olarak Ozan Karaca atanmıştır.</li>
+      <li>Şirket adına verilecek belgelerin ve yapılacak sözleşmelerin geçerli olabilmesi için bunların şirket unvanı altına [tek müdürün imzasını / iki müdürün birlikte imzasını] taşıması gerekir.</li>
+      <li>Müdürler, işleri özenle yürütmek ve şirketin menfaatini dürüstlük kuralına uygun olarak gözetmek zorundadır.</li>
+      <li>Aşağıdaki işlemler için genel kurulun önceden onayı gerekir: [taşınmaz alımı ve satımı, borçlanma sınırı üstündeki kredi, kefalet ve teminat verilmesi vb.]</li>
+    </ol>
+
+    <h3>Madde 12 – Genel Kurul</h3>
+    <ol>
+      <li>Genel kurul, şirketin en yetkili organıdır ve ortaklardan oluşur.</li>
+      <li>Genel kurul, yılda en az bir kez, hesap döneminin bitiminden sonraki üç ay içinde toplanır. Gerekli hallerde olağanüstü toplanabilir.</li>
+      <li>Genel kurul, müdürler tarafından toplantıya çağrılır. Çağrı, toplantıdan en az 10 gün önce, iadeli taahhütlü mektup, kayıtlı elektronik posta (KEP) veya ortakların rıza verdiği başka bir yazılı yolla yapılır. Tüm ortakların hazır bulunduğu toplantılarda çağrı usulüne uyulması gerekmez.</li>
+      <li>Toplantılar şirket merkezinde veya merkezin bulunduğu şehirdeki başka bir yerde yapılabilir. TTK'ya uygun olarak elektronik ortamda da yapılabilir.</li>
+      <li>Ortaklar, toplantıya kendilerini vekil aracılığıyla da temsil ettirebilir.</li>
+    </ol>
+
+    <h3>Madde 13 – Genel Kurulun Görevleri</h3>
+    <p>Genel kurul şu yetkilere sahiptir:</p>
+    <ol>
+      <li>Ana sözleşmeyi değiştirmek.</li>
+      <li>Müdürleri atamak, görevden almak ve aklamak.</li>
+      <li>Yıllık finansal tabloları ve yönetim faaliyet raporunu onaylamak, kârın kullanımı ve dağıtımı konusunda karar vermek.</li>
+      <li>Pay devrine onay vermek.</li>
+      <li>Gerektiğinde şirketin sona ermesine ve tasfiyesine karar vermek.</li>
+      <li>Kanun ve ana sözleşme ile genel kurula bırakılan diğer işleri yapmak.</li>
+    </ol>
+
+    <h3>Madde 14 – Oy Hakkı ve Karar Nisabı</h3>
+    <ol>
+      <li>Her pay sahibine, sahip olduğu her 10.000 nominal değerli pay için bir oy hakkı verilir. <span class="hint">(Farklı oy hakkı öngörülecekse burada yazılmalıdır.)</span></li>
+      <li>Genel kurul kararları, kanunda veya bu ana sözleşmede daha ağır bir çoğunluk aranmadıkça, toplantıda temsil edilen oyların çoğunluğu ile alınır.</li>
+      <li>Ana sözleşme değişikliği, şirketin sona ermesi ve TTK'da ağırlaştırılmış çoğunluk aranan diğer konularda kanundaki çoğunluk şartlarına uyulur.</li>
+      <li>Genel kurul toplantılarında alınan kararlar bir tutanağa yazılır ve toplantıya katılan ortaklarca imzalanır.</li>
+    </ol>
+
+    <h2>Dördüncü Bölüm: Mali Hükümler</h2>
+
+    <h3>Madde 15 – Hesap Dönemi</h3>
+    <p>Şirketin hesap dönemi 1 Ocak ile 31 Aralık arasındaki takvim yılıdır. İlk hesap dönemi, şirketin tescil tarihinde başlar ve o yılın 31 Aralık günü sona erer.</p>
+
+    <h3>Madde 16 – Yıllık Finansal Tablolar ve Kârın Dağıtımı</h3>
+    <ol>
+      <li>Her hesap dönemi sonunda müdürler, kanuna uygun olarak bilanço, gelir tablosu ve yönetim faaliyet raporunu hazırlar.</li>
+      <li>Şirketin net dönem kârından önce genel kanuni yedek akçe ve varsa vergiler ve yasal yükümlülükler ayrılır.</li>
+      <li>Kalan kâr, genel kurul kararıyla ortaklara sermaye payları oranında dağıtılabilir veya yedek akçeye aktarılabilir. Kâr dağıtımı kararı, kanuni yedek akçe ayrıldıktan sonra yapılır.</li>
+      <li>Kanunda öngörülen hallerde ortaklar, kâr payı avansı alabilir.</li>
+    </ol>
+
+    <h3>Madde 17 – Yedek Akçe</h3>
+    <p>Kanuni yedek akçeler TTK hükümlerine göre ayrılır ve kullanılır. Genel kurul, ayrıca ihtiyari yedek akçe ayrılmasına karar verebilir.</p>
+
+    <h2>Beşinci Bölüm: Diğer Hükümler</h2>
+
+    <h3>Madde 18 – Rekabet Yasağı</h3>
+    <p>Ortaklar ve müdürler, genel kurulun izni olmadıkça, kendileri veya başkaları adına şirketin faaliyet konusuna giren işleri yapamaz ve aynı türde iş yapan başka bir ticaret şirketine ortak, müdür veya yönetici olarak katılamaz.</p>
+
+    <h3>Madde 19 – Ortaklıktan Çıkma ve Çıkarma</h3>
+    <p>Ortaklardan her biri haklı sebeplerin varlığı halinde, TTK'ya göre ortaklıktan çıkma veya çıkarılma talebinde bulunabilir. Bu konuda kanun hükümleri uygulanır.</p>
+
+    <h3>Madde 20 – İlanlar</h3>
+    <p>Şirkete ilişkin ilanlar, kanunda başka bir şekilde ilan zorunluluğu öngörülmeyen hallerde, Türkiye Ticaret Sicili Gazetesi'nde ve kanunda gösterilen şekillerde yapılır. Kanunen zorunlu olmayan duyurular, şirketin internet sitesinde de yayımlanabilir.</p>
+
+    <h3>Madde 21 – Şirketin Sona Ermesi ve Tasfiye</h3>
+    <ol>
+      <li>Şirket, kanunda ve bu ana sözleşmede belirtilen sebeplerden biriyle sona erer.</li>
+      <li>Şirketin tasfiyesi, TTK ve ilgili mevzuata uygun olarak yürütülür; aksine karar verilmedikçe tasfiye memurları müdürlerdir.</li>
+      <li>Tasfiyenin sonunda kalan mal varlığı, ortaklara sermaye payları oranında dağıtılır.</li>
+    </ol>
+
+    <h3>Madde 22 – Uyuşmazlıkların Çözümü</h3>
+    <p>Şirket ile ortaklar veya ortakların kendi aralarında bu sözleşmeden doğan uyuşmazlıklarda, [Antalya] mahkemeleri ve icra daireleri yetkilidir. <span class="hint">(İsterseniz önce arabuluculuk veya tahkim şartı da koyabilirsiniz.)</span></p>
+
+    <h3>Madde 23 – Hüküm Bulunmayan Haller</h3>
+    <p>Bu ana sözleşmede hüküm bulunmayan konularda 6102 sayılı Türk Ticaret Kanunu ve ilgili diğer mevzuat hükümleri uygulanır.</p>
+
+    <h3>Madde 24 – Kuruluş Giderleri</h3>
+    <p>Şirketin kuruluşu için yapılan giderler (tescil, ilan, noter, harç vb.) şirket tarafından karşılanır. Bu giderlerin toplamı yaklaşık [……] TL'dir. <span class="hint">(Bu tutar, kuruluştan sonra netleştiğinde yazılır.)</span></p>
+
+    <h2>Geçici Maddeler</h2>
+    <h3>Geçici Madde 1 – İlk Müdür</h3>
+    <p>Şirketin ilk müdürü Ozan Karaca'dır ve görev süresi 5 yıldır.</p>
+    <h3>Geçici Madde 2 – Şirketin Tescili</h3>
+    <p>Bu ana sözleşme, şirket merkezinin bulunduğu ticaret sicili müdürlüğüne tescil edilmekle yürürlüğe girer; şirket, tescil tarihinde tüzel kişilik kazanır.</p>
+
+    <h2>İmzalar</h2>
+    <p>Bu ana sözleşme 8/12/2026 tarihinde, aşağıda adı ve soyadı yazılı kurucu ortaklar tarafından [……] nüsha olarak düzenlenmiş ve imza edilmiştir.</p>
+    <div class="tbl"><table>
+      <tr><th>No</th><th>Kurucu Ortak</th><th>T.C. Kimlik No</th><th>İmza</th></tr>
+      <tr><td>1</td><td>Ozan Karaca</td><td>xxxxxxxxxxx</td><td class="sig"></td></tr>
+      <tr><td>2</td><td>Fatih Kümüş</td><td>xxxxxxxxxxx</td><td class="sig"></td></tr>
+      <tr><td>3</td><td>Vahit Emirhan Tenil</td><td>xxxxxxxxxxx</td><td class="sig"></td></tr>
+      <tr><td>4</td><td>Sami Yusuf Akçelik</td><td>xxxxxxxxxxx</td><td class="sig"></td></tr>
+      <tr><td>5</td><td>Mesut Kuşçu</td><td>xxxxxxxxxxx</td><td class="sig"></td></tr>
+    </table></div>
+
+    <h2>Kontrol Listesi (imzadan önce)</h2>
+    <ul class="check">
+      <li>Unvanın ticaret sicilinde başka bir şirket tarafından kullanılmadığını kontrol edin.</li>
+      <li>Sermaye tutarının kanunda öngörülen asgari tutardan az olmadığını doğrulayın.</li>
+      <li>Faaliyet konusunu vergi dairesiyle uyumlu hale getirin.</li>
+      <li>Müdür(ler)in imza yetkisini ve sınırlarını netleştirin.</li>
+      <li>Pay devri ve ön alım hükümlerini ortaklar arasında görüşün.</li>
+      <li>Metni bir avukat veya mali müşavire kontrol ettirin.</li>
+    </ul>
+  </article>
+
+  <footer>© 2026 Tüm hakları saklıdır.<br><strong>SUPRINT bir markadır.</strong></footer>
+</div>
+</body>
+</html>
