@@ -4,47 +4,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <title>F.O.M.E.S | SUPRINT</title>
 <style>
-  :root { --bg1:#ffd6e5; --bg2:#d9ccff; --bg3:#bfe4ff; --ink:#14202b; --muted:#4d5d68; --accent:#0b7a75; --card:#ffffff; --line:#cfd8e0; }
+  :root {
+    --bg: #eef2f6;
+    --ink: #14202b;
+    --muted: #55656f;
+    --accent: #0b7a75;
+    --accent-2: #f2b705;
+    --card: #ffffff;
+    --line: #d3dbe3;
+    --ph: #dfe6ed;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg1:#2a1830; --bg2:#1d1a3a; --bg3:#102a3a; --ink:#e9f0f5; --muted:#9aabb6; --accent:#3fc2bb; --card:#172430; --line:#2a3a48; }
+    :root {
+      --bg: #0f1820;
+      --ink: #e9f0f5;
+      --muted: #9aabb6;
+      --accent: #3fc2bb;
+      --card: #172430;
+      --line: #263644;
+      --ph: #1f303d;
+    }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: var(--bg); }
   body {
-    margin: 0; min-height: 100vh; color: var(--ink); line-height: 1.65;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
     font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
-    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3)) fixed;
+    line-height: 1.65;
+    min-height: 100vh;
   }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; }
-  .back { text-decoration: none; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 8px 16px; border-radius: 999px; }
-  .back:hover { border-color: var(--accent); }
-  .back:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
-  .logo { font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em;
-    background: linear-gradient(90deg, #ff1f4b, #ff8a00, #ffd000, #19c37d, #1e88ff, #7b3fe4);
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 80px; }
-  h1 {
-    margin: 0 0 14px; font-size: clamp(2.4rem, 8vw, 4.4rem); letter-spacing: .08em; line-height: 1.1;
-    background: linear-gradient(90deg, #ff1f4b, #ff8a00, #ffd000, #19c37d, #1e88ff, #7b3fe4);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 36px 20px 90px; }
+
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px;
+    background: linear-gradient(90deg, #0b7a75, #2f6fe4); color: #fff;
+    text-decoration: none; font-weight: 700;
+    box-shadow: 0 2px 10px rgba(0,0,0,.2);
   }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
-  .card p { margin: 0; color: var(--muted); }
+  .back:hover { filter: brightness(1.1); }
+
+  .head { text-align: center; margin: 56px 0 56px; }
+  .title {
+    display: inline-flex; gap: .04em;
+    font-size: clamp(3.4rem, 12vw, 7rem);
+    font-weight: 800; line-height: 1; letter-spacing: .02em;
+    margin: 0;
+  }
+  .title span { display: inline-block; }
+  .title .dot { color: var(--muted); }
+  .sub { margin: 14px auto 0; max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
+
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+  }
+  .member {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 22px 24px;
+    border-top: 6px solid var(--c);
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 240px;
+  }
+  .letter {
+    font-size: 4.2rem; font-weight: 800; line-height: 1; color: var(--c);
+  }
+  .member h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  .member p { margin: 0; color: var(--muted); font-size: 1rem; }
+  .role {
+    align-self: flex-start;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--ph); color: var(--ink);
+    font-weight: 700; font-size: .9rem;
+  }
+
+
+  /* Gökkuşağı arka plan (ana sayfadaki gibi, sadece kayarak akar) */
+  :root { --g1:#ffb3c6; --g2:#ffe29a; --g3:#a8f0d8; --g4:#a9d3ff; --g5:#d4b8ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --g1:#735159; --g2:#736645; --g3:#4c6c61; --g4:#4c5f73; --g5:#5f5373; }
+  }
+  body { background: none; position: relative; }
+  body::before {
+    content: ""; position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none;
+    width: 400%; height: 100%;
+    background: linear-gradient(120deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g5), var(--g1));
+    will-change: transform;
+    animation: bgmove 18s ease-in-out infinite;
+  }
+  @keyframes bgmove { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-75%,0,0); } }
+  @media (prefers-reduced-motion: reduce) { body::before { animation: none; width: 100%; } }
+
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .rank {
+    padding: 5px 14px; border-radius: 999px;
+    background: var(--c); color: #fff; font-weight: 800; font-size: .95rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+
+  footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
 <body>
-<header class="top">
+<div class="wrap">
   <a class="back" href="index.html">← Ana Sayfa</a>
-  <div class="logo">SUPRINT</div>
-</header>
 
-<main class="wrap">
-  <h1>F.O.M.E.S</h1>
-  <!-- Buranın içeriği daha sonra doldurulacak -->
-  <section class="card">
-    <p>Burası yakında doldurulacak…</p>
-  </section>
-</main>
+  <header class="head">
+    <h1 class="title" aria-label="F.O.M.E.S">
+      <span style="color:#ff1f4b">F</span><span class="dot">.</span><span style="color:#ff8a00">O</span><span class="dot">.</span><span style="color:#19c37d">M</span><span class="dot">.</span><span style="color:#1e88ff">E</span><span class="dot">.</span><span style="color:#7b3fe4">S</span>
+    </h1>
+    <p class="sub">SUPRINT'in arkasındaki ekip</p>
+  </header>
+
+  <main class="team">
+    <article class="member" style="--c:#ff1f4b">
+      <div class="top"><div class="letter" aria-hidden="true">F</div><span class="rank">CEO</span></div>
+      <h2>Fatih Kümüş</h2>
+      <span class="role">Site</span>
+    </article>
+
+    <article class="member" style="--c:#ff8a00">
+      <div class="top"><div class="letter" aria-hidden="true">O</div><span class="rank">Müdür</span></div>
+      <h2>Ozan Karaca</h2>
+      <span class="role">Şirket Anasözleşmesi ve Logo</span>
+    </article>
+
+    <article class="member" style="--c:#19c37d">
+      <div class="letter" aria-hidden="true">M</div>
+      <h2>Mesut Kuşçu</h2>
+      <span class="role">Şu vakte kadar hiçbir şey</span>
+    </article>
+
+    <article class="member" style="--c:#1e88ff">
+      <div class="top"><div class="letter" aria-hidden="true">E</div><span class="rank">Başkan</span></div>
+      <h2>Vahit Emirhan Tenil</h2>
+      <span class="role">Reklam Senaryosu</span>
+    </article>
+
+    <article class="member" style="--c:#7b3fe4">
+      <div class="letter" aria-hidden="true">S</div>
+      <h2>Sami Akçelik</h2>
+      <span class="role">Afiş</span>
+    </article>
+  </main>
+
+  <footer>© 2026 Tüm hakları saklıdır.<br><strong>SUPRINT bir markadır.</strong></footer>
+</div>
 </body>
 </html>
